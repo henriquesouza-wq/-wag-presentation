@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prospecção Ativa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #000000; font-family: 'Inter', sans-serif; overflow: hidden; }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #000000;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Background Elements */
+        .bg-radar {
+            position: absolute;
+            top: 50%;
+            right: 10%;
+            width: 600px;
+            height: 600px;
+            border: 1px solid rgba(0, 255, 0, 0.1);
+            border-radius: 50%;
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+
+        .bg-radar::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(0, 255, 0, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 40px;
+            z-index: 2;
+            position: relative;
+            border-left: 6px solid #FF0000;
+            padding-left: 24px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            color: #AAAAAA;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* Content Layout */
+        .content-wrapper {
+            display: flex;
+            gap: 60px;
+            z-index: 2;
+            flex: 1;
+        }
+
+        /* Left Column - Process */
+        .process-col {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 16px;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        .step-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            color: #00FF00;
+            font-weight: 700;
+            margin-right: 20px;
+            min-width: 50px;
+        }
+
+        .step-content h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .step-content p {
+            font-size: 14px;
+            color: #AAAAAA;
+        }
+
+        .process-step::after {
+            content: '';
+            position: absolute;
+            bottom: -22px;
+            left: 40px;
+            width: 2px;
+            height: 20px;
+            background: #333;
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        /* Right Column - Image */
+        .image-col {
+            width: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-frame {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            border: 1px solid #333;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(110%);
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #00FF00;
+            box-shadow: 0 0 10px #00FF00;
+            animation: scan 3s infinite linear;
+            z-index: 2;
+            opacity: 0.5;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .data-tag {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #00FF00;
+            color: #00FF00;
+            padding: 8px 16px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            z-index: 3;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="bg-radar"></div>
+
+        <header>
+            <h1>Prospecção Ativa</h1>
+            <h2>Inteligência de Dados na Busca de Talentos</h2>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="process-col">
+                <div class="process-step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Mapeamento de Nicho</h3>
+                        <p>Identificação de criadores alinhados aos valores e objetivos da marca.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Análise de Métricas</h3>
+                        <p>Avaliação profunda de engajamento, audiência real e brand safety.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Abordagem Personalizada</h3>
+                        <p>Contato direto e negociação estratégica para garantir as melhores condições.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>Onboarding</h3>
+                        <p>Integração do influenciador à campanha com briefing claro e suporte.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-col">
+                <div class="image-frame">
+                    <div class="scan-line"></div>
+                    <div class="data-tag">Database: 5000+ Profiles</div>
+                    <img src="/home/ubuntu/upload/search_images/ceWGeCeXkhVB.webp" alt="Influencer Database" class="main-image">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

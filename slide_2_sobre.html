@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre a WAG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #000000; font-family: 'Inter', sans-serif; overflow: hidden; }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #000000;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Background Elements */
+        .bg-logo-mark {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            border: 2px solid rgba(51, 51, 51, 0.5);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .bg-logo-mark::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            border: 2px solid rgba(0, 255, 0, 0.1);
+            border-radius: 50%;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 40px;
+            z-index: 2;
+            position: relative;
+            border-left: 6px solid #00FF00;
+            padding-left: 24px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            color: #AAAAAA;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* Content Layout */
+        .content-wrapper {
+            display: flex;
+            gap: 60px;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .text-col {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .highlight-text {
+            font-size: 24px;
+            color: #FFFFFF;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .highlight-text strong {
+            color: #00FF00;
+        }
+
+        .body-text {
+            font-size: 16px;
+            color: #AAAAAA;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 40px;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        /* Image Column */
+        .image-col {
+            width: 50%;
+            position: relative;
+        }
+
+        .image-frame {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border: 1px solid #333;
+            padding: 10px;
+        }
+
+        .image-frame::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            width: 100px;
+            height: 100px;
+            border-bottom: 4px solid #FF0000;
+            border-right: 4px solid #FF0000;
+            z-index: 2;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(120%);
+        }
+
+        .overlay-tag {
+            position: absolute;
+            top: 30px;
+            left: -20px;
+            background: #00FF00;
+            color: #000000;
+            padding: 8px 20px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 3;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="bg-logo-mark"></div>
+
+        <header>
+            <h1>We Are Gamers</h1>
+            <h2>Conectando Marcas ao Universo Gamer</h2>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="text-col">
+                <p class="highlight-text">
+                    Mais do que uma agência, somos um <strong>hub de conexão autêntica</strong> entre marcas e a comunidade gamer.
+                </p>
+                <p class="body-text">
+                    Nascemos da paixão pelos games e da expertise em marketing digital. Entendemos os códigos, a linguagem e o comportamento desse público único para criar estratégias que geram resultados reais e engajamento genuíno.
+                </p>
+                
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <span class="stat-value">360º</span>
+                        <span class="stat-label">Soluções</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">100%</span>
+                        <span class="stat-label">Gamer DNA</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">Global</span>
+                        <span class="stat-label">Alcance</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-col">
+                <div class="image-frame">
+                    <div class="overlay-tag">Since 2020</div>
+                    <img src="/home/ubuntu/upload/search_images/hKGQmielEXgz.jpg" alt="WAG Team" class="main-image">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

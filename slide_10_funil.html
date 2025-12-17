@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funil de Marketing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #000000; font-family: 'Inter', sans-serif; overflow: hidden; }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #000000;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Background Elements */
+        .bg-funnel {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 255, 0, 0.05), transparent);
+            z-index: 0;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 40px;
+            z-index: 2;
+            position: relative;
+            border-left: 6px solid #FF0000;
+            padding-left: 24px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            color: #AAAAAA;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* Content Layout */
+        .content-wrapper {
+            display: flex;
+            gap: 60px;
+            z-index: 2;
+            flex: 1;
+        }
+
+        /* Left Column - Funnel Steps */
+        .funnel-col {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .funnel-step {
+            padding: 20px;
+            position: relative;
+            clip-path: polygon(0% 0%, 95% 0%, 100% 50%, 95% 100%, 0% 100%);
+            transition: all 0.3s;
+        }
+
+        .funnel-step:nth-child(1) {
+            background: rgba(0, 255, 0, 0.1);
+            border-left: 4px solid #00FF00;
+            width: 100%;
+        }
+
+        .funnel-step:nth-child(2) {
+            background: rgba(0, 255, 0, 0.15);
+            border-left: 4px solid #00FF00;
+            width: 90%;
+        }
+
+        .funnel-step:nth-child(3) {
+            background: rgba(0, 255, 0, 0.2);
+            border-left: 4px solid #00FF00;
+            width: 80%;
+        }
+
+        .step-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .step-desc {
+            font-size: 14px;
+            color: #AAAAAA;
+        }
+
+        /* Right Column - Image */
+        .image-col {
+            width: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-frame {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            border: 1px solid #333;
+            padding: 10px;
+        }
+
+        .image-frame::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 60px;
+            height: 60px;
+            border-top: 4px solid #FF0000;
+            border-right: 4px solid #FF0000;
+            z-index: 2;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(110%);
+        }
+
+        .strategy-tag {
+            position: absolute;
+            bottom: 30px;
+            left: -20px;
+            background: #FF0000;
+            color: #FFFFFF;
+            padding: 10px 20px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            z-index: 3;
+            box-shadow: 4px 4px 0px #000;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="bg-funnel"></div>
+
+        <header>
+            <h1>Campanhas Mistas</h1>
+            <h2>Estratégia Full Funnel</h2>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="funnel-col">
+                <div class="funnel-step">
+                    <div class="step-title">Topo de Funil (Awareness)</div>
+                    <div class="step-desc">Influenciadores de grande alcance para gerar visibilidade massiva e reconhecimento de marca.</div>
+                </div>
+
+                <div class="funnel-step">
+                    <div class="step-title">Meio de Funil (Consideração)</div>
+                    <div class="step-desc">Criadores de conteúdo especializados para educar o público e gerar desejo pelo produto.</div>
+                </div>
+
+                <div class="funnel-step">
+                    <div class="step-title">Fundo de Funil (Conversão)</div>
+                    <div class="step-desc">Afiliados e streamers focados em performance para impulsionar vendas diretas.</div>
+                </div>
+            </div>
+
+            <div class="image-col">
+                <div class="image-frame">
+                    <div class="strategy-tag">360º Strategy</div>
+                    <img src="/home/ubuntu/upload/search_images/RkmT45dwxxzS.jpg" alt="Integrated Campaign" class="main-image">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

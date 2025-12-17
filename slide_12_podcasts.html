@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcerias com Podcasts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #000000; font-family: 'Inter', sans-serif; overflow: hidden; }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #000000;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 80px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Background Audio Pattern */
+        .bg-audio {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 300px;
+            background-image: linear-gradient(to top, rgba(0, 255, 0, 0.05) 0%, transparent 100%);
+            z-index: 0;
+            mask-image: repeating-linear-gradient(90deg, black, black 2px, transparent 2px, transparent 10px);
+            -webkit-mask-image: repeating-linear-gradient(90deg, black, black 2px, transparent 2px, transparent 10px);
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 20px;
+            z-index: 2;
+            position: relative;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            color: #00FF00;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        /* Columns Layout */
+        .podcasts-container {
+            display: flex;
+            gap: 24px;
+            z-index: 2;
+            flex: 1;
+            margin-bottom: 10px;
+        }
+
+        .podcast-col {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid #333;
+            padding: 24px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Specific Column Styling */
+        .podcast-col:nth-child(1) { border-top: 4px solid #00FF00; }
+        .podcast-col:nth-child(2) { border-top: 4px solid #FF0000; }
+        .podcast-col:nth-child(3) { border-top: 4px solid #00FF00; }
+
+        .rank-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #000000;
+            border: 1px solid #333;
+            padding: 4px 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            color: #AAAAAA;
+        }
+
+        .podcast-col:nth-child(1) .rank-badge { color: #00FF00; border-color: #00FF00; }
+        .podcast-col:nth-child(2) .rank-badge { color: #FF0000; border-color: #FF0000; }
+        .podcast-col:nth-child(3) .rank-badge { color: #00FF00; border-color: #00FF00; }
+
+        .podcast-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+            line-height: 1.1;
+        }
+
+        .podcast-host {
+            font-size: 14px;
+            color: #AAAAAA;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .stats-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px;
+            margin-bottom: 20px;
+            border-left: 2px solid #333;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+        .stat-row:last-child { margin-bottom: 0; }
+        .stat-label { color: #666; }
+        .stat-value { color: #E0E0E0; font-weight: 600; }
+
+        .opportunity-box {
+            margin-top: auto;
+        }
+
+        .opp-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .podcast-col:nth-child(1) .opp-label { color: #00FF00; }
+        .podcast-col:nth-child(2) .opp-label { color: #FF0000; }
+        .podcast-col:nth-child(3) .opp-label { color: #00FF00; }
+
+        .opp-text {
+            font-size: 16px;
+            color: #FFFFFF;
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        .activation-bar {
+            z-index: 2;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .bar-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            color: #AAAAAA;
+            margin-right: 30px;
+            text-transform: uppercase;
+        }
+
+        .formats-list {
+            display: flex;
+            gap: 30px;
+        }
+
+        .format-item {
+            color: #E0E0E0;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .format-item::before {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 6px;
+            background: #00FF00;
+            margin-right: 10px;
+            transform: rotate(45deg);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="bg-audio"></div>
+
+        <header>
+            <h1>Amplificação Estratégica</h1>
+            <h2>Parcerias com Podcasts de Alto Alcance</h2>
+        </header>
+
+        <div class="podcasts-container">
+            <!-- Podcast 1 -->
+            <div class="podcast-col">
+                <div class="rank-badge">TOP 1</div>
+                <div class="podcast-title">Flow Podcast</div>
+                <div class="podcast-host">Monark & Casimiro</div>
+                
+                <div class="stats-box">
+                    <div class="stat-row">
+                        <span class="stat-label">Ouvintes/mês</span>
+                        <span class="stat-value">5M+</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Episódios</span>
+                        <span class="stat-value">1000+</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Gênero</span>
+                        <span class="stat-value">Lifestyle</span>
+                    </div>
+                </div>
+
+                <div class="opportunity-box">
+                    <span class="opp-label">Oportunidade WAG</span>
+                    <p class="opp-text">Integração de gaming e lifestyle, alcançando audiência massiva e altamente engajada com cultura gamer.</p>
+                </div>
+            </div>
+
+            <!-- Podcast 2 -->
+            <div class="podcast-col">
+                <div class="rank-badge">TOP 2</div>
+                <div class="podcast-title">Broxada Sinistra</div>
+                <div class="podcast-host">Comunidade Gamer</div>
+                
+                <div class="stats-box">
+                    <div class="stat-row">
+                        <span class="stat-label">Frequência</span>
+                        <span class="stat-value">Semanal</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Engajamento</span>
+                        <span class="stat-value">Altíssimo</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Gênero</span>
+                        <span class="stat-value">Gaming</span>
+                    </div>
+                </div>
+
+                <div class="opportunity-box">
+                    <span class="opp-label">Oportunidade WAG</span>
+                    <p class="opp-text">Conexão direta com comunidade gamer autêntica, discussões sobre games, tendências e cultura do universo.</p>
+                </div>
+            </div>
+
+            <!-- Podcast 3 -->
+            <div class="podcast-col">
+                <div class="rank-badge">TOP 3</div>
+                <div class="podcast-title">Inteligência Ltda</div>
+                <div class="podcast-host">Humor & Viral</div>
+                
+                <div class="stats-box">
+                    <div class="stat-row">
+                        <span class="stat-label">Cobertura</span>
+                        <span class="stat-value">Nacional</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Viralidade</span>
+                        <span class="stat-value">Máxima</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Gênero</span>
+                        <span class="stat-value">Humor</span>
+                    </div>
+                </div>
+
+                <div class="opportunity-box">
+                    <span class="opp-label">Oportunidade WAG</span>
+                    <p class="opp-text">Alcance viral e humor como ferramenta de engajamento, conectando marcas com audiência jovem e descontraída.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="activation-bar">
+            <div class="bar-label">Formatos de Ativação</div>
+            <div class="formats-list">
+                <div class="format-item">Patrocínios de Episódios</div>
+                <div class="format-item">Integração em Narrativas</div>
+                <div class="format-item">Entrevistas</div>
+                <div class="format-item">Séries Temáticas</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

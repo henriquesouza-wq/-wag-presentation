@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case ExitLag</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #000000; font-family: 'Inter', sans-serif; overflow: hidden; }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #000000;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 80px 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Background Pattern */
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, rgba(0, 255, 0, 0.02) 0px, rgba(0, 255, 0, 0.02) 1px, transparent 1px, transparent 30px),
+                repeating-linear-gradient(90deg, rgba(255, 0, 0, 0.02) 0px, rgba(255, 0, 0, 0.02) 1px, transparent 1px, transparent 30px);
+            z-index: 0;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 40px;
+            z-index: 2;
+            position: relative;
+            border-left: 6px solid #00FF00;
+            padding-left: 24px;
+        }
+
+        .case-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            color: #00FF00;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        h1 span {
+            color: #FF0000;
+        }
+
+        /* Main Content Layout */
+        .content-wrapper {
+            display: flex;
+            gap: 48px;
+            z-index: 2;
+            flex: 1;
+        }
+
+        /* Left Column */
+        .left-col {
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Hero Number */
+        .hero-section {
+            margin-bottom: 20px;
+        }
+
+        .hero-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 120px;
+            color: #00FF00;
+            font-weight: 700;
+            line-height: 0.9;
+            text-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+        }
+
+        .hero-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        /* Details */
+        .details-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .detail-block {
+            border-left: 3px solid #FF0000;
+            padding-left: 16px;
+        }
+
+        .detail-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            color: #AAAAAA;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .detail-content {
+            font-size: 16px;
+            color: #FFFFFF;
+            line-height: 1.4;
+        }
+
+        /* Right Column - Stats Grid */
+        .right-col {
+            width: 60%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid #333;
+            padding: 24px;
+            position: relative;
+        }
+
+        .stat-card:nth-child(1) { border-top: 4px solid #00FF00; }
+        .stat-card:nth-child(2) { border-top: 4px solid #FF0000; }
+        .stat-card:nth-child(3) { border-top: 4px solid #00FF00; }
+        .stat-card:nth-child(4) { border-top: 4px solid #FF0000; }
+
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card:nth-child(1) .stat-icon,
+        .stat-card:nth-child(3) .stat-icon { color: #00FF00; }
+        .stat-card:nth-child(2) .stat-icon,
+        .stat-card:nth-child(4) .stat-icon { color: #FF0000; }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            color: #FFFFFF;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            color: #AAAAAA;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-desc {
+            font-size: 14px;
+            color: #888;
+            margin-top: 8px;
+            line-height: 1.3;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="bg-pattern"></div>
+
+        <header>
+            <div class="case-label">Case de Sucesso</div>
+            <h1>ExitLag: Rede Massiva de <span>Influenciadores</span></h1>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="left-col">
+                <div class="hero-section">
+                    <div class="hero-number">2000+</div>
+                    <div class="hero-label">Influenciadores Ativos</div>
+                </div>
+
+                <div class="details-section">
+                    <div class="detail-block">
+                        <div class="detail-title">Modelo de Negócio</div>
+                        <div class="detail-content">Sistema de Afiliados com Foco em Vendas</div>
+                    </div>
+                    <div class="detail-block">
+                        <div class="detail-title">Serviço Principal</div>
+                        <div class="detail-content">Gestão Completa de Rede de Influenciadores</div>
+                    </div>
+                    <div class="detail-block">
+                        <div class="detail-title">Escala de Operação</div>
+                        <div class="detail-content">Gestão, treinamento e suporte contínuo de rede massiva</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number">2K+</div>
+                    <div class="stat-label">Influenciadores</div>
+                    <div class="stat-desc">Rede ativa e engajada</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Potencial de Vendas</div>
+                    <div class="stat-desc">Crescimento contínuo</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Treinamento</div>
+                    <div class="stat-desc">Gestão de vendas</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-number">Premium</div>
+                    <div class="stat-label">Resultado</div>
+                    <div class="stat-desc">Rede de excelência</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

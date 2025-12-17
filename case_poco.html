@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case POCO X7 PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #000000; font-family: 'Inter', sans-serif; overflow: hidden; }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #000000;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 80px 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Background */
+        .bg-tech {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 0, 0.02) 0%, rgba(255, 0, 0, 0.02) 100%);
+            z-index: 0;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 40px;
+            z-index: 2;
+            position: relative;
+            border-left: 6px solid #FF0000;
+            padding-left: 24px;
+        }
+
+        .case-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            color: #FF0000;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        h1 span {
+            color: #00FF00;
+        }
+
+        /* Main Content */
+        .content-wrapper {
+            display: flex;
+            gap: 48px;
+            z-index: 2;
+            flex: 1;
+        }
+
+        /* Left Column */
+        .left-col {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-section {
+            margin-bottom: 20px;
+        }
+
+        .product-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            color: #00FF00;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .product-desc {
+            font-size: 18px;
+            color: #E0E0E0;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .specs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            color: #AAAAAA;
+            font-size: 16px;
+        }
+
+        .spec-item::before {
+            content: '▸';
+            color: #FF0000;
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        /* Right Column */
+        .right-col {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .influencers-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #00FF00;
+            padding-bottom: 12px;
+        }
+
+        .influencers-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .influencer-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid #333;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .influencer-card:nth-child(odd) { border-left: 3px solid #00FF00; }
+        .influencer-card:nth-child(even) { border-left: 3px solid #FF0000; }
+
+        .influencer-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .influencer-role {
+            font-size: 14px;
+            color: #AAAAAA;
+        }
+
+        .metrics-box {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-val {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            color: #00FF00;
+            font-weight: 700;
+        }
+
+        .metric-key {
+            font-size: 12px;
+            color: #AAAAAA;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="bg-tech"></div>
+
+        <header>
+            <div class="case-label">Case de Sucesso</div>
+            <h1>POCO X7 PRO: Gaming <span>em Movimento</span></h1>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="left-col">
+                <div class="product-section">
+                    <div class="product-title">POCO X7 PRO</div>
+                    <div class="product-desc">Smartphone gaming de alta performance, desenvolvido para rodar todos os seus jogos com fluidez e qualidade máxima.</div>
+                    
+                    <div class="specs-list">
+                        <div class="spec-item">Processador de última geração</div>
+                        <div class="spec-item">Tela 120Hz com refresh rate ultra</div>
+                        <div class="spec-item">Sistema de resfriamento avançado</div>
+                        <div class="spec-item">Bateria de longa duração</div>
+                        <div class="spec-item">Câmera profissional</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div>
+                    <div class="influencers-title">Influenciadores Parceiros</div>
+                    
+                    <div class="influencers-grid">
+                        <div class="influencer-card">
+                            <div class="influencer-name">Godaosz</div>
+                            <div class="influencer-role">Streamer Gaming</div>
+                        </div>
+                        <div class="influencer-card">
+                            <div class="influencer-name">Criadores</div>
+                            <div class="influencer-role">Comunidade Gamer</div>
+                        </div>
+                        <div class="influencer-card">
+                            <div class="influencer-name">Produção</div>
+                            <div class="influencer-role">Mauna Track</div>
+                        </div>
+                        <div class="influencer-card">
+                            <div class="influencer-name">Conteúdo</div>
+                            <div class="influencer-role">Viral & Autêntico</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-box">
+                    <div class="metric">
+                        <div class="metric-val">43</div>
+                        <div class="metric-key">Comentários</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-val">∞</div>
+                        <div class="metric-key">Engajamento</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-val">100%</div>
+                        <div class="metric-key">Satisfação</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-val">🔥</div>
+                        <div class="metric-key">Impacto</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

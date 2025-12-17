@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branding e Awareness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #000000; font-family: 'Inter', sans-serif; overflow: hidden; }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #000000;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Background Elements */
+        .bg-star {
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 40px;
+            z-index: 2;
+            position: relative;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 56px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        h1 span {
+            color: #FF0000;
+        }
+
+        .header-line {
+            width: 100px;
+            height: 4px;
+            background: #00FF00;
+            margin: 0 auto;
+        }
+
+        /* Content Layout */
+        .content-wrapper {
+            display: flex;
+            gap: 60px;
+            z-index: 2;
+            flex: 1;
+            align-items: center;
+        }
+
+        /* Left Column - Content */
+        .text-col {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .branding-item {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 4px solid #333;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .branding-item:hover {
+            border-left-color: #FF0000;
+            background: rgba(255, 0, 0, 0.05);
+        }
+
+        .branding-item h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+        }
+
+        .branding-item h3 i {
+            margin-right: 12px;
+            color: #00FF00;
+            font-size: 20px;
+        }
+
+        .branding-item p {
+            font-size: 16px;
+            color: #AAAAAA;
+            line-height: 1.5;
+        }
+
+        /* Right Column - Image */
+        .image-col {
+            width: 50%;
+            position: relative;
+            height: 450px;
+        }
+
+        .image-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(110%);
+            clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+        }
+
+        .image-border {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #00FF00;
+            clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+            z-index: 0;
+        }
+
+        .star-badge {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            background: #FF0000;
+            color: #FFFFFF;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            text-align: center;
+            text-transform: uppercase;
+            z-index: 2;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="bg-star"></div>
+
+        <header>
+            <h1>Branding & <span>Awareness</span></h1>
+            <div class="header-line"></div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="text-col">
+                <div class="branding-item">
+                    <h3><i class="fas fa-star"></i> Influenciadores Stars</h3>
+                    <p>Associação da marca com grandes celebridades do universo gamer para transferência de autoridade e prestígio.</p>
+                </div>
+
+                <div class="branding-item">
+                    <h3><i class="fas fa-tv"></i> Campanhas em TV</h3>
+                    <p>Extensão da presença digital para mídias tradicionais, ampliando o alcance e legitimando a marca para o grande público.</p>
+                </div>
+
+                <div class="branding-item">
+                    <h3><i class="fas fa-images"></i> Uso de Imagem</h3>
+                    <p>Licenciamento de imagem de influenciadores para impulsionamento de campanhas em redes sociais e PDV.</p>
+                </div>
+            </div>
+
+            <div class="image-col">
+                <div class="image-border"></div>
+                <div class="image-container">
+                    <div class="star-badge">Top<br>Tier</div>
+                    <img src="/home/ubuntu/upload/search_images/nrPdvOCCtt9z.webp" alt="Star Influencer" class="main-image">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

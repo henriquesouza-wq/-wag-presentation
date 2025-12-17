@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAG - Marketing de Influenciadores</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: #000000; 
+            font-family: 'Inter', sans-serif; 
+            overflow: hidden;
+            color: #FFFFFF;
+        }
+        
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            background-color: #000000;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px 30px;
+            border: 1px solid #333;
+        }
+
+        button {
+            background: #00FF00;
+            color: #000000;
+            border: none;
+            padding: 12px 24px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #FFFFFF;
+            transform: scale(1.05);
+        }
+
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            color: #00FF00;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 12px 20px;
+            border: 1px solid #333;
+            z-index: 1000;
+        }
+
+        .fullscreen-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            background: #FF0000;
+            color: #FFFFFF;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .fullscreen-btn:hover {
+            background: #FFFFFF;
+            color: #FF0000;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="Tela Cheia">
+            <i class="fas fa-expand"></i>
+        </button>
+        
+        <div class="slide-counter">
+            <span id="current-slide">1</span> / <span id="total-slides">17</span>
+        </div>
+
+        <iframe id="slide-frame" src="slide_1_capa.html"></iframe>
+
+        <div class="controls">
+            <button id="prev-btn" onclick="previousSlide()">← Anterior</button>
+            <button id="play-btn" onclick="toggleAutoPlay()">▶ Automático</button>
+            <button id="next-btn" onclick="nextSlide()">Próximo →</button>
+        </div>
+    </div>
+
+    <script>
+        const slides = [
+            'slide_1_capa.html',
+            'slide_2_sobre.html',
+            'slide_3_mercado.html',
+            'slide_4_performance.html',
+            'slide_5_branding.html',
+            'slide_6_afiliados.html',
+            'slide_7_prospeccao.html',
+            'slide_8_treinamento.html',
+            'slide_9_carreira.html',
+            'slide_10_funil.html',
+            'slide_11_eventos.html',
+            'slide_12_podcasts.html',
+            'slide_13_case_kaspersky.html',
+            'slide_14_case_garena.html',
+            'case_exitlag.html',
+            'case_poco.html',
+            'slide_15_diferenciais.html',
+            'slide_16_proposta.html',
+            'slide_17_encerramento.html'
+        ];
+
+        let currentSlide = 0;
+        let autoPlayActive = false;
+        let autoPlayInterval = null;
+
+        function loadSlide(index) {
+            if (index >= 0 && index < slides.length) {
+                currentSlide = index;
+                document.getElementById('slide-frame').src = slides[index];
+                document.getElementById('current-slide').textContent = index + 1;
+                updateButtonStates();
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                loadSlide(currentSlide + 1);
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                loadSlide(currentSlide - 1);
+            }
+        }
+
+        function updateButtonStates() {
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').disabled = currentSlide === slides.length - 1;
+        }
+
+        function toggleAutoPlay() {
+            autoPlayActive = !autoPlayActive;
+            const btn = document.getElementById('play-btn');
+            
+            if (autoPlayActive) {
+                btn.style.background = '#FF0000';
+                btn.textContent = '⏸ Pausar';
+                autoPlayInterval = setInterval(() => {
+                    if (currentSlide < slides.length - 1) {
+                        nextSlide();
+                    } else {
+                        toggleAutoPlay();
+                    }
+                }, 5000);
+            } else {
+                btn.style.background = '#00FF00';
+                btn.textContent = '▶ Automático';
+                clearInterval(autoPlayInterval);
+            }
+        }
+
+        function toggleFullscreen() {
+            const elem = document.documentElement;
+            if (!document.fullscreenElement) {
+                elem.requestFullscreen().catch(err => {
+                    console.log('Fullscreen not available:', err);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Navegação por teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousSlide();
+            } else if (e.key === 'f') {
+                toggleFullscreen();
+            } else if (e.key === 'p') {
+                toggleAutoPlay();
+            }
+        });
+
+        // Inicializar
+        document.getElementById('total-slides').textContent = slides.length;
+        updateButtonStates();
+    </script>
+</body>
+</html>

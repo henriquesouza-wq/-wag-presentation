@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Garena</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #000000; font-family: 'Inter', sans-serif; overflow: hidden; }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #000000;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Background Elements */
+        .bg-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-10deg);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 250px;
+            font-weight: 700;
+            color: rgba(0, 255, 0, 0.02);
+            white-space: nowrap;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .neon-border {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            right: 40px;
+            bottom: 40px;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .neon-border::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 40px;
+            height: 40px;
+            border-top: 4px solid #FF0000;
+            border-left: 4px solid #FF0000;
+        }
+
+        .neon-border::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 40px;
+            height: 40px;
+            border-bottom: 4px solid #00FF00;
+            border-right: 4px solid #00FF00;
+            z-index: 2;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 50px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .case-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            color: #00FF00;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: inline-block;
+            border-bottom: 2px solid #00FF00;
+            padding-bottom: 4px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 56px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            line-height: 1;
+            max-width: 900px;
+        }
+
+        h1 span {
+            color: #FF0000;
+        }
+
+        /* Main Content */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            z-index: 2;
+            flex: 1;
+        }
+
+        /* Left Column */
+        .left-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .description {
+            font-size: 20px;
+            color: #E0E0E0;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            border-left: 4px solid #FF0000;
+            padding-left: 24px;
+        }
+
+        .scope-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            color: #AAAAAA;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        /* Right Column - Stats Card */
+        .stats-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #333;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #FF0000, #00FF00);
+        }
+
+        .metric-big {
+            margin-bottom: 30px;
+        }
+
+        .metric-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 96px;
+            color: #00FF00;
+            font-weight: 700;
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+
+        .metric-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .details-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            border-top: 1px solid #333;
+            padding-top: 24px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .detail-key {
+            color: #AAAAAA;
+        }
+
+        .detail-val {
+            color: #FFFFFF;
+            font-weight: 600;
+            text-align: right;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="bg-watermark">SPOILER NIGHT</div>
+        <div class="neon-border"></div>
+
+        <header>
+            <div class="case-label">Case de Sucesso</div>
+            <h1>Free Fire <span>Spoiler Night</span></h1>
+        </header>
+
+        <div class="content-grid">
+            <div class="left-col">
+                <div class="description">
+                    Transformamos o Bar Login House eXP, em São Paulo, em um universo imersivo de Free Fire para anunciar o calendário brasileiro da Garena em 2024. Uma experiência exclusiva que conectou marca, influenciadores e comunidade em um ambiente totalmente customizado.
+                </div>
+                
+                <div class="scope-tags">
+                    <div class="tag">Produção de Eventos</div>
+                    <div class="tag">Materiais Gráficos</div>
+                    <div class="tag">Audiovisual</div>
+                    <div class="tag">Gestão de Influenciadores</div>
+                    <div class="tag">Experiência de Marca</div>
+                </div>
+            </div>
+
+            <div class="stats-card">
+                <div class="metric-big">
+                    <div class="metric-value">97</div>
+                    <div class="metric-label">NPS (Net Promoter Score)</div>
+                </div>
+
+                <div class="details-list">
+                    <div class="detail-item">
+                        <span class="detail-key">Cliente</span>
+                        <span class="detail-val">Garena</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-key">Local</span>
+                        <span class="detail-val">Login House eXP (SP)</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-key">Público</span>
+                        <span class="detail-val">VIP, Imprensa, Influencers</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-key">Impacto</span>
+                        <span class="detail-val">Alta Cobertura de Mídia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

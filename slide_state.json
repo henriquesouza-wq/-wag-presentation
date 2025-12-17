@@ -1,0 +1,164 @@
+{
+  "project_info": {
+    "title": "WAG - We Are Gamers",
+    "created": 1765931938.6443214,
+    "last_updated": 1765933495.0664914,
+    "total_slides": 19
+  },
+  "slides": {
+    "slide_1_capa": "edited",
+    "slide_2_sobre": "edited",
+    "slide_3_mercado": "edited",
+    "slide_4_performance": "edited",
+    "slide_5_branding": "edited",
+    "slide_6_afiliados": "edited",
+    "slide_7_prospeccao": "edited",
+    "slide_8_treinamento": "edited",
+    "slide_9_carreira": "edited",
+    "slide_10_funil": "edited",
+    "slide_11_eventos": "edited",
+    "slide_12_podcasts": "edited",
+    "slide_13_case_kaspersky": "edited",
+    "slide_14_case_garena": "edited",
+    "case_exitlag": "edited",
+    "case_poco": "edited",
+    "slide_15_diferenciais": "edited",
+    "slide_16_proposta": "edited",
+    "slide_17_encerramento": "edited"
+  },
+  "outline": [
+    {
+      "id": "slide_1_capa",
+      "title": "WAG - We Are Gamers",
+      "summary": "Capa da apresentação com título e subtítulo.",
+      "image_plan": "/home/ubuntu/upload/search_images/DjoJ7qbdkoI0.jpg - Cover slide focusing on Influencer Marketing for Gaming & eSports. Image 1 is a strong visual representation of this theme.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_2_sobre",
+      "title": "Conectando Marcas ao Universo dos Games",
+      "summary": "Apresentação da WAG, seus diferenciais e missão de conectar marcas a propósitos.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_3_mercado",
+      "title": "O Mercado de Influenciadores em Games Cresce Exponencialmente",
+      "summary": "Visão geral do mercado, tendências globais e estratégias das principais agências.",
+      "image_plan": "/home/ubuntu/upload/search_images/ASUZBM0edsZi.jpg - Slide discussing the growing market of influencer marketing in games and eSports. Image 7 shows a team of gamers, representing the eSports market.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_4_performance",
+      "title": "Performance Marketing: Lançamentos e Segmentação Estratégica",
+      "summary": "Detalhes sobre campanhas com foco em vendas, lançamentos e segmentação.",
+      "image_plan": "/home/ubuntu/upload/search_images/EFml014dit8F.webp - Slide about Performance Marketing (sales focus). Image 4 shows a streamer/influencer celebrating a success, which aligns with performance and results.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_5_branding",
+      "title": "Branding e Awareness: Construindo Presença Duradoura",
+      "summary": "Estratégias de branding, influenciadores stars e campanhas em TV.",
+      "image_plan": "/home/ubuntu/upload/search_images/nrPdvOCCtt9z.webp - Slide about Branding and Awareness. Image 5 shows a professional female gamer/streamer in a high-quality setup, suitable for branding and star influencers.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_6_afiliados",
+      "title": "Monetização Inteligente: Sistema de Afiliados",
+      "summary": "Explicação do sistema de afiliados para influenciadores e seus benefícios.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_7_prospeccao",
+      "title": "Descoberta Estratégica: Prospecção Ativa",
+      "summary": "Processo de prospecção ativa e banco de dados de influenciadores.",
+      "image_plan": "/home/ubuntu/upload/search_images/ceWGeCeXkhVB.webp - Slide about Active Prospecting of Influencers. Image 6 shows a collage of diverse influencers, representing the database and segmentation process.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_8_treinamento",
+      "title": "Capacitação Contínua: Gestão e Treinamento em Vendas",
+      "summary": "Detalhes sobre o treinamento de influenciadores para vendas e engajamento.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_9_carreira",
+      "title": "Desenvolvimento Profissional: Gestão de Carreira",
+      "summary": "Serviços de gestão completa de carreira para influenciadores.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_10_funil",
+      "title": "Estratégia Integrada: Campanhas Mistas no Funil",
+      "summary": "Abordagem de funil completo com diferentes tipos de influenciadores.",
+      "image_plan": "/home/ubuntu/upload/search_images/RkmT45dwxxzS.jpg - Slide about Mixed Campaigns (Full Funnel). Image 2 shows a group of gamers working together, symbolizing an integrated, multi-faceted campaign strategy.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_11_eventos",
+      "title": "Experiências Imersivas: Eventos com Influenciadores",
+      "summary": "Produção de eventos, meet & greet e ativações presenciais.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_12_podcasts",
+      "title": "Amplificação Estratégica: Parcerias com Podcasts",
+      "summary": "Oportunidades com os 3 maiores podcasts do Brasil (Não Inviabilize, Café Com Deus Pai, O Assunto).",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_13_case_kaspersky",
+      "title": "Case de Sucesso - Projeto Play Safe (Kaspersky)",
+      "summary": "Case global com 300+ influenciadores e resultados expressivos.",
+      "image_plan": "/home/ubuntu/upload/search_images/nzRUDnUZVyb4.jpg - Case study slide about a successful global campaign (Kaspersky). Image 3 is a general image about successful gaming influencer campaigns, suitable for a case study.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_14_case_garena",
+      "title": "Case de Sucesso - Free Fire Spoiler Night (Garena)",
+      "summary": "Case de evento imersivo com alto impacto e NPS 97.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "case_exitlag",
+      "title": "Case ExitLag: 2000+ Influenciadores Ativos",
+      "summary": "Apresentação do maior case de gestão de influenciadores da WAG, com mais de 2000 influenciadores ativos em sistema de afiliados e vendas, demonstrando escala e expertise em gestão de redes de influenciadores.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "case_poco",
+      "title": "Case POCO X7 PRO: Campanha de Influenciadores",
+      "summary": "Campanha estratégica com influenciadores gamer para lançamento do smartphone POCO X7 PRO, focando em alcance, engajamento e conexão com público gamer.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_15_diferenciais",
+      "title": "Por Que Escolher a WAG: Diferenciais Únicos",
+      "summary": "Resumo dos diferenciais competitivos da agência.",
+      "image_plan": "/home/ubuntu/upload/search_images/hKGQmielEXgz.jpg - Slide about Competitive Differentials, focusing on data-driven approach and expertise. Image 8 shows a gamer/professional working at a computer, symbolizing focus and expertise in the gaming/social media marketing space.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_16_proposta",
+      "title": "Vamos Conectar Sua Marca ao Universo dos Games",
+      "summary": "Próximos passos e convite para parceria.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_17_encerramento",
+      "title": "WAG - We Are Gamers",
+      "summary": "Slide final com mensagem de encerramento e contatos.",
+      "image_plan": "",
+      "slide_template_key": ""
+    }
+  ]
+}
